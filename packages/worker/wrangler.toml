@@ -1,0 +1,21 @@
+name = "cf-email-worker"
+main = "src/index.ts"
+compatibility_date = "2024-03-25"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-email-db"
+database_id = "7c19fd1a-13e1-4c69-a27f-5e06e86b1a89"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "e54c6c6aeddd4589b94641380bc5b9a0"
+
+[triggers]
+crons = ["0 2 * * *"]
